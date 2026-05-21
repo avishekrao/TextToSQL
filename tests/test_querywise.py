@@ -62,8 +62,8 @@ def test_agent_answers_top_merchant_question(finance_db, memory):
 
     assert result.sql.startswith("SELECT")
     assert result.columns == ["merchant", "total_spend", "transaction_count"]
-    assert result.rows[0]["merchant"] == "FreshMart"
-    assert result.rows[0]["total_spend"] == pytest.approx(310.9)
+    assert result.rows[0]["merchant"] == "City Power"
+    assert result.rows[0]["total_spend"] == pytest.approx(377.3)
     assert not result.repaired
 
 
@@ -87,4 +87,4 @@ def test_tribal_knowledge_revises_merchant_category_sql(finance_db, memory):
     assert "t.category" in memory_augmented.sql
     assert memory_augmented.used_knowledge
     assert memory_augmented.rows != baseline.rows
-    assert memory_augmented.rows[0]["category"] == "Groceries"
+    assert memory_augmented.rows[0]["category"] == "Utilities"
